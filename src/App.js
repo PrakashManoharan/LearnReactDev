@@ -1,63 +1,160 @@
-import { getImageUrl } from "./utils.js";
+// Base: Splitting the list into two sections: chemists and everyone else
 
-function Profile({
-  name,
-  imageId,
-  profession,
-  awards,
-  discovery,
-  imageSize = 70,
-}) {
-  return (
-    <section className="profile">
-      <h2>{name}</h2>
-      <img
-        className="avatar"
-        src={getImageUrl(imageId)}
-        alt={name}
-        width={imageSize}
-        height={imageSize}
-      />
-      <ul>
-        <li>
-          <b>Profession:</b>
-          {profession}
-        </li>
-        <li>
-          <b>Awards: {awards.length}</b>({awards.join(", ")})
-        </li>
-        <li>
-          <b>Discovered: </b>
-          {discovery}
-        </li>
-      </ul>
-    </section>
-  );
-}
+// import { people } from './data.js';
+// import { getImageUrl } from './utils.js';
 
-export default function Gallery() {
+// export default function List() {
+//   const listItems = people.map(person =>
+//     <li key={person.id}>
+//       <img
+//         src={getImageUrl(person)}
+//         alt={person.name}
+//       />
+//       <p>
+//         <b>{person.name}:</b>
+//         {' ' + person.profession + ' '}
+//         known for {person.accomplishment}
+//       </p>
+//     </li>
+//   );
+//   return (
+//     <article>
+//       <h1>Scientists</h1>
+//       <ul>{listItems}</ul>
+//     </article>
+//   );
+// }
+
+// Solution: Splitting the list into two sections: chemists and everyone else
+// import { people } from './data.js';
+// import { getImageUrl } from './utils.js';
+
+// export default function List() {
+//  const chemists = people.filter(person =>
+//     person.profession === 'chemist'
+//   );
+
+//   const everyoneElse = people.filter(person => person.profession !== "chemist")
+//   return(
+//     <article>
+//     <h1>Scientists</h1>
+//     <h2>Chemists</h2>
+//     <ul>
+//         {chemists.map(person =>
+//           <li key={person.id}>
+//             <img
+//               src={getImageUrl(person)}
+//               alt={person.name}
+//             />
+//             <p>
+//               <b>{person.name}:</b>
+//               {' ' + person.profession + ' '}
+//               known for {person.accomplishment}
+//             </p>
+//           </li>
+//         )}
+//       </ul>
+//     <h2>Everyone else</h2>
+//     <ul>
+//     {everyoneElse.map(person =>
+//           <li key={person.id}>
+//             <img
+//               src={getImageUrl(person)}
+//               alt={person.name}
+//             />
+//             <p>
+//               <b>{person.name}:</b>
+//               {' ' + person.profession + ' '}
+//               known for {person.accomplishment}
+//             </p>
+//           </li>
+//         )}
+//     </ul>
+//     </article>
+//   )   
+// }
+
+// 2. Nested lists in one component
+
+// import { recipes } from "./data.js";
+
+// export default function RecipeList() {
+//   return (
+//     <div>
+//       <h1>Recipes</h1>
+//       {recipes.map((recipe) => (
+//         <div key={recipe.id}>
+//           <h2>{recipe.name}</h2>
+//           <ul>
+//             {recipe.ingredients.map((ingredient) => (
+//               <li key={ingredient}>{ingredient}</li>
+//             ))}
+//           </ul>
+//         </div>
+//       ))}
+//     </div>
+//   );
+// }
+
+// 3. Extracting a list item component
+// This RecipeList component contains two nested map calls. To simplify it, 
+// extract a Recipe component from it which will accept id, name, and ingredients props. 
+// Where do you place the outer key and why?
+
+// import { recipes } from './data.js';
+
+// function Recipe({ id, name, ingredients }) {
+//   return (
+//     <div>
+//       <h2>{name}</h2>
+//       <ul>
+//         {ingredients.map(ingredient =>
+//           <li key={ingredient}>
+//             {ingredient}
+//           </li>
+//         )}
+//       </ul>
+//     </div>
+//   );
+// }
+
+// export default function RecipeList() {
+//   return (
+//     <div>
+//       <h1>Recipes</h1>
+//      {recipes.map(recipe =>
+//         <Recipe {...recipe} key={recipe.id} />
+//       )}
+//     </div>
+//   );
+// }
+
+
+
+// 4. List with a separator component
+
+// This example renders a famous haiku by Tachibana Hokushi, with each line wrapped in a <p> tag. Your job is to insert an <hr /> separator between each paragraph. Your resulting structure should look like this:
+import {Fragment} from 'react';
+
+const poem = {
+  lines: [
+    'I write, erase, rewrite',
+    'Erase again, and then',
+    'A poppy blooms.'
+  ]
+};
+
+export default function Poem() {
   return (
-    <div>
-      <h1>Notable Scientists</h1>
-      <Profile
-        imageId="szV5sdG"
-        name="Maria Skłodowska-Curie"
-        profession="physicist and chemist"
-        discovery="polonium (chemical element)"
-        awards={[
-          "Nobel Prize in Physics",
-          "Nobel Prize in Chemistry",
-          "Davy Medal",
-          "Matteucci Medal",
-        ]}
-      />
-      <Profile
-        imageId="YfeOqp2"
-        name="Katsuko Saruhashi"
-        profession="geochemist"
-        discovery="a method for measuring carbon dioxide in seawater"
-        awards={["Miyake Prize for geochemistry", "Tanaka Prize"]}
-      />
-    </div>
+    <article>
+      {poem.lines.map((line, i) =>
+      <Fragment key={i}>
+        {i > 0 && <hr/>}
+        <p>
+          {line}
+        </p>
+      </Fragment>
+      )}
+    </article>
   );
 }

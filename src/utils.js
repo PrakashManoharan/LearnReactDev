@@ -1,8 +1,7 @@
-export function getImageUrl(imageId, size = 's') {
+export function getImageUrl(person) {
   return (
     'https://react.dev/images/docs/scientists/' +
-    imageId +
-    size +
-    '.jpg'
+    person.imageId +
+    's.jpg'
   );
 }
