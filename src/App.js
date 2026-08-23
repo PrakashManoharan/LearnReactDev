@@ -127,6 +127,12 @@ import StoryTray from './StoryTray.js';
 const initialStories = [
   {id: 0, label: "Ankit's Story" },
   {id: 1, label: "Taylor's Story" },
+  {id: 2, label: "Amir's Story" },
+  {id: 3, label: "Skyla's Story" },
+  {id: 4, label: "Aari's Story" },
+  {id: 5, label: "Tom's Story" },
+  {id: 6, label: "John's Story" },
+  {id: 7, label: "Kyle's Story" },
 ];
 
 export default function App() {
